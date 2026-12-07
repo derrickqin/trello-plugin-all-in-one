@@ -8,7 +8,6 @@
 
   const DEFAULT_OPTIONS = {
     cardAge: false,
-    cardCountInList: false,
     cardId: false,
     labelName: false
   };
@@ -21,7 +20,7 @@
   const MUTATION_DEBOUNCE_MS = 200;
   const AGE_REFRESH_INTERVAL_MS = 60000;
 
-  const TRUILLO_ELEMENT_SELECTOR = '.truello-card-id, .truello-card-count, .truello-card-age';
+  const TRUILLO_ELEMENT_SELECTOR = '.truello-card-id, .truello-card-age';
 
   let options = Object.assign({}, DEFAULT_OPTIONS);
   let lastPathname = window.location.pathname;
@@ -47,43 +46,6 @@
   function applyLabelNames() {
     if (document.documentElement) {
       document.documentElement.classList.toggle('truello-show-labels', !options.labelName);
-    }
-  }
-
-  function updateListCounts() {
-    if (options.cardCountInList) {
-      removeAllBySelector('.truello-card-count');
-      return;
-    }
-
-    const lists = document.querySelectorAll('div[data-testid="list"], [data-testid="list"]');
-    for (let i = 0; i < lists.length; i++) {
-      const list = lists[i];
-      const listHeader = list.querySelector('[data-testid="list-header"]');
-      const listName = list.querySelector('h2[data-testid="list-name"]');
-      if (!listHeader && !listName) {
-        continue;
-      }
-
-      const cardCount = list.querySelectorAll('li[data-testid="list-card"]').length;
-      const labelText = cardCount === 1 ? '1 card' : `${cardCount} cards`;
-
-      let countEl = list.querySelector('.truello-card-count');
-      if (!countEl) {
-        countEl = document.createElement('div');
-        countEl.className = 'truello-card-count card-count-in-list';
-        countEl.textContent = labelText;
-      } else if (countEl.textContent !== labelText) {
-        countEl.textContent = labelText;
-      }
-
-      if (listHeader) {
-        if (countEl.previousElementSibling !== listHeader) {
-          listHeader.insertAdjacentElement('afterend', countEl);
-        }
-      } else if (countEl.parentNode !== listName) {
-        listName.appendChild(countEl);
-      }
     }
   }
 
@@ -370,7 +332,6 @@
 
   function applyAllFeatures() {
     applyLabelNames();
-    updateListCounts();
     updateCardIds();
     updateCardAges();
   }

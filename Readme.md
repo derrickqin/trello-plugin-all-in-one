@@ -31,9 +31,9 @@ The feature can tell you how long the card has been in the list. No excuse any m
 
 Display the missing Trello card number.
 
-### Card count for each column
+### Card count for each column (Removed)
 
-Display the total number of cards in each column.
+Previously displayed the total number of cards in each column. Removed because official Trello finally includes this feature natively.
 
 ### Label name
 
