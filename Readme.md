@@ -16,7 +16,7 @@ Trello boards are really useful for lots of purposes. However, there are lots of
 - card number
 - card label name
 - total number of cards in each list/column
-- true car age (the time that each card has been moved to a column)
+- true card age (the time that each card has been moved to a column)
 
 People started to build lots of small extensions to power up their Trello boards. Then one day, I found that half of my Chrome extensions were Trello-related. I started to think about if I should create an all-in-one plugin which could fulfill all my purposes.
 
@@ -49,8 +49,8 @@ As per requests by a few users, options to disable features excluding aging were
 
 ![options](/options.png)
 
-## Library used
-Huge thanks to [moment.js](https://github.com/moment/moment), dealing with time is so easy with it.
+## Implementation
+Zero third-party libraries and zero build step — built with plain JavaScript, HTML, and CSS (using the browser's built-in `Intl.RelativeTimeFormat`).
 
 ## Development
 1. Git Clone this repo
@@ -60,12 +60,8 @@ Huge thanks to [moment.js](https://github.com/moment/moment), dealing with time 
 
 PRs are welcome :)
 
-## Know issues and fix:
-
-1. Card age label does not show when switching boards.
-2. Card age label disappears when moving cards to another list.
-
-Just refresh the page, it will work as expected.
+## Known behavior
+Board switches, card moves between lists, and option changes update automatically without needing a manual page refresh.
 
 ## Contributors
 Author: [@derrickqin](https://github.com/derrickqin)

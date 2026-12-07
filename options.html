@@ -1,54 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Card Color Titles for Trello</title>
-  <style>
-    body: { padding: 10px; }
-    .option {
-      margin-bottom: 10px;
-    }
-
-    #status {
-      margin-bottom: 10px;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truello Options</title>
+  <link rel="stylesheet" href="css/options.css">
 </head>
-
 <body>
-<p>Choose below options if you want to <b> DISABLE </b> some features</p>
+  <main class="container">
+    <header class="header">
+      <img class="logo" src="Truello.png" alt="Truello logo" width="40" height="40">
+      <div>
+        <h1 class="title">Truello</h1>
+        <p class="subtitle">Choose which Trello board enhancements to display</p>
+      </div>
+    </header>
 
-  <div class="option">
-    <label>
-      <input type="checkbox" id="cardAge">
-      Hide Card Age
-    </label>
-  </div>
+    <section class="options-list" aria-label="Feature toggles">
+      <label class="option-row" for="cardAge">
+        <span class="option-text">
+          <span class="option-title">Card Age</span>
+          <span class="option-desc">Show how long each card has been in its current list</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="cardAge" role="switch">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
 
-  <div class="option">
-    <label>
-      <input type="checkbox" id="cardCountInList">
-      Hide Card Count in list
-    </label>
-  </div>
+      <label class="option-row" for="cardCountInList">
+        <span class="option-text">
+          <span class="option-title">Card Count in List</span>
+          <span class="option-desc">Show the total number of cards below each list title</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="cardCountInList" role="switch">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
 
-  <div class="option">
-    <label>
-      <input type="checkbox" id="cardId">
-      Hide Card ID's
-    </label>
-  </div>
+      <label class="option-row" for="cardId">
+        <span class="option-text">
+          <span class="option-title">Card Numbers</span>
+          <span class="option-desc">Prefix card titles with their Trello card number</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="cardId" role="switch">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
 
-  <div class="option">
-    <label>
-      <input type="checkbox" id="labelName">
-      Hide Label Names
-    </label>
-  </div>
+      <label class="option-row" for="labelName">
+        <span class="option-text">
+          <span class="option-title">Full Label Names</span>
+          <span class="option-desc">Display label names inside compact card label pills</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="labelName" role="switch">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </label>
+    </section>
 
-  <div id="status"></div>
+    <footer class="footer">
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </footer>
+  </main>
 
-  <button id="save">Save</button>
-
-  <script type="text/javascript" src="options.js"></script>
+  <script src="options.js"></script>
 </body>
 </html>

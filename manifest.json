@@ -2,23 +2,32 @@
   "manifest_version": 3,
   "name": "Trello plugin all-in-one - Truello",
   "short_name": "Truello",
-  "version": "2.0.0",
-  "description": "Tired of having too many extensions for Trello? Add missing features in ONE Chrome extension: Card age, number, count and lable name",
-  "author" : "Derrick Qin",
-  "permissions": [
-    "tabs",
-    "storage",
-    "scripting"
-  ],
-  "content_scripts": [ {
-    "js": [ "thirdPartyLib/moment.js", "truello.js" ],
-    "run_at": "document_idle",
-    "matches": [ "https://trello.com/*" ]
-  } ],
-  "background": {
-    "service_worker": "background.js"
+  "version": "2.1.0",
+  "description": "Tired of having too many extensions for Trello? Add missing features in ONE Chrome extension: Card age, number, count and label name",
+  "author": "Derrick Qin",
+  "icons": {
+    "128": "Truello.png"
   },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://trello.com/*"
+      ],
+      "css": [
+        "css/truello.css"
+      ],
+      "js": [
+        "time.js",
+        "truello.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "options_ui": {
-    "page": "options.html"
+    "page": "options.html",
+    "open_in_tab": false
   }
 }
