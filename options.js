@@ -3,7 +3,6 @@
 
   const DEFAULT_OPTIONS = {
     cardAge: false,
-    cardCountInList: false,
     cardId: false,
     labelName: false
   };
